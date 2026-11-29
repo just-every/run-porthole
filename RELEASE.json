@@ -1,6 +1,7 @@
 {
-  "version": "0.1.0",
-  "publicReleaseNotes": "Porthole 0.1.0, its first published release, on rer 0.2.143: hosted installation with a digest-bound setup manifest, a deployment specification and a Managed delivery workflow. Mail is off by default (MAIL_PROVIDER=none): no sender or mail key is needed, sends are refused with mail_off, and the owner signs in with rer signin. Configurable mail delivery remains available. Product capability status remains as recorded in CONTRACT.md.",
+  "version": "0.1.1",
+  "previousVersion": "0.1.0",
+  "publicReleaseNotes": "The Porthole demo now opens on Northstar Market checkout telemetry. Review a retained trace with query, log, profile and deploy evidence, then open the related services, dashboard, monitors and investigation notebook.",
   "migrations": [
     "migrations/core/0001_owner.sql",
     "migrations/core/0002_outbox.sql",
