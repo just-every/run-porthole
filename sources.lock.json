@@ -2249,7 +2249,7 @@
       "executable": false
     },
     "src/auth.server.ts": {
-      "sha256": "3fc8826a96979c14ab8a02453361a501fc5e6bfe85a5e4e27c84ed9fcda359bb",
+      "sha256": "258c3040405a2493e4228a95ab68d76076f60c63ae4708748ca563bc1d84e656",
       "executable": false
     },
     "src/base/actor.ts": {
@@ -2389,7 +2389,27 @@
       "executable": false
     },
     "src/demo.ts": {
-      "sha256": "b0687708c05dbf3a1e3d0a2ecd0ae6b551c856590875816f1508c051e24169e9",
+      "sha256": "c6d118c211312e228ec360c2047cddf0115db782f2297f62686683279d18b197",
+      "executable": false
+    },
+    "src/demo/home.server.tsx": {
+      "sha256": "d79dd36363a5e34c216261eee2671d2eaf073b7b7003810a4db2f1284b0e09b8",
+      "executable": false
+    },
+    "src/demo/investigation.ts": {
+      "sha256": "fee3926a6f551fe8b47defdceeb517e010a39586506a54437ab93e5a251c5116",
+      "executable": false
+    },
+    "src/demo/scenario.ts": {
+      "sha256": "da284b6cac3290dc0de60a8f9e1c5b03f919cda17fa25ec7909364a6d28307e7",
+      "executable": false
+    },
+    "src/demo/telemetry.ts": {
+      "sha256": "fef130174fadf0d68e334cd947cfa790991738bdc9dc794940ef42a61325208a",
+      "executable": false
+    },
+    "src/demo/workspace.ts": {
+      "sha256": "8f29e2c3970f3d9ca8bf0ecfcc99efd1873867e1c3c48d1a144d988c73860690",
       "executable": false
     },
     "src/dev-personas.ts": {
@@ -6189,7 +6209,7 @@
       "executable": false
     },
     "tests/runtime.mjs": {
-      "sha256": "0e1e2f27c4e5b687f9422117d5eced19b65bdf8f1003c744da17349442e33d62",
+      "sha256": "c53512ccefda632095d58392903132e9bac71bf055bac653392a146682466c8b",
       "executable": false
     },
     "tests/typecheck-checks.mjs": {

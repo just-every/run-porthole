@@ -12,6 +12,7 @@ import { homeViews, settingsPath } from './ui/home'
 import { productAuth, rolePolicy, guardNativeRequest } from './porthole/membership/auth'
 import { settingsNav } from './porthole/membership/page'
 import { document } from './porthole/document'
+import { demoHome } from './demo/home.server'
 import { observeHealth } from './porthole/health/observe'
 
 // The edition's declared theme (public/rer-theme.css), as Base frames link it.
@@ -127,6 +128,7 @@ async function handleAuthResponse(request: Request, original: Bindings): Promise
  if (url.pathname === '/app') {
   const session = await operatorAuth(env).getSession(request)
   if (!session) return new Response(null, { status: 303, headers: { ...privateHeaders, location: '/signin' } })
+  if (env.RER_DEMO === '1' && session.operator.role === 'owner') return demoHome(request, env, session.operator)
   return homeDocument(session.operator, identity.runSite)
  }
  return null

@@ -90,10 +90,11 @@ let worker
 // Snapshot the same live D1 used by HTTP without launching Wrangler for each read.
 sql.read=async command=>(await (await worker.getD1Database('DB')).prepare(command).all()).results
 let ownerEmail='owner@example.com'
+let demoMode=false
 let allOutput = ''
 async function startWorker() {
  worker = await emittedWorker({config:'dist/server/wrangler.json',persist,port,inspectorPort,
-  bindings:{AUTH_ORIGIN:origin,AUTH_LOCAL:'true',OWNER_EMAIL:ownerEmail,MAIL_FROM:'synthetic-porthole-4@example.com',SESSION_SECRET:'runtime-session-secret-1234567890123456',SETUP_TOKEN:setupToken},
+  bindings:{AUTH_ORIGIN:origin,AUTH_LOCAL:'true',OWNER_EMAIL:ownerEmail,MAIL_FROM:'synthetic-porthole-4@example.com',SESSION_SECRET:'runtime-session-secret-1234567890123456',SETUP_TOKEN:setupToken,...(demoMode?{RER_DEMO:'1'}:{})},
   onLog:entry=>{allOutput+=entry.message+'\n'},
  })
  await worker.ready
@@ -107,7 +108,9 @@ async function restartWorker(changeStorage) {
  assert.ok((await fetch(`${origin}/health`)).ok,'restarted emitted Worker is healthy')
 }
 const closeTransport=runtimeTransport()
-try {
+const appHomeOnly=process.env.PORTHOLE_APP_HOME_ONLY==='1'
+const checkDemo=appHomeOnly||process.env.PORTHOLE_CORE_ONLY==='1'
+runtime: try {
   await startWorker()
   const health = await (await fetch(`${origin}/health`)).json()
   assert.equal(health.status, 'ok')
@@ -147,7 +150,7 @@ try {
   const setupPage=await fetch(`${origin}/setup`, { headers: { cookie } })
   assert.equal(setupPage.status,200)
   assert.match(await setupPage.text(),/Independent notices off — incomplete coverage/)
-  if(!process.env.PORTHOLE_SERVICES_ANALYTICAL_ONLY && !process.env.PORTHOLE_NETWORK_ONLY && !process.env.PORTHOLE_FLEET_ONLY && !process.env.PORTHOLE_COLLECTOR_INSTALL_ONLY && !process.env.PORTHOLE_HANDOVER_ONLY && !process.env.PORTHOLE_STANDARD_ONLY && !process.env.PORTHOLE_DATABASE_ONLY && !process.env.PORTHOLE_EVENTS_ONLY && !process.env.PORTHOLE_SERVICES_ONLY && !process.env.PORTHOLE_LOG_CLUSTERS_ONLY && !process.env.PORTHOLE_PIPELINES_ONLY && !process.env.PORTHOLE_GENAI_ONLY && !process.env.PORTHOLE_NOTEBOOKS_ONLY && !process.env.PORTHOLE_METRIC_RULES_ONLY && !process.env.PORTHOLE_SLO_ONLY && !process.env.PORTHOLE_ERASURE_ONLY && !process.env.PORTHOLE_API_ONLY && !process.env.PORTHOLE_DASHBOARD_ONLY && !process.env.PORTHOLE_EXPORT_ONLY && !process.env.PORTHOLE_MIGRATION_ONLY && !process.env.PORTHOLE_PROTOCOL_ONLY && !process.env.PORTHOLE_INGEST_ONLY && !process.env.PORTHOLE_ACCESS_ONLY && !process.env.PORTHOLE_TRACE_ONLY && (process.env.PORTHOLE_HEALTH_ONLY==='1' || !process.env.PORTHOLE_AUDIT_ONLY && !process.env.PORTHOLE_STOCK_ONLY)) {
+  if(!appHomeOnly && !process.env.PORTHOLE_SERVICES_ANALYTICAL_ONLY && !process.env.PORTHOLE_NETWORK_ONLY && !process.env.PORTHOLE_FLEET_ONLY && !process.env.PORTHOLE_COLLECTOR_INSTALL_ONLY && !process.env.PORTHOLE_HANDOVER_ONLY && !process.env.PORTHOLE_STANDARD_ONLY && !process.env.PORTHOLE_DATABASE_ONLY && !process.env.PORTHOLE_EVENTS_ONLY && !process.env.PORTHOLE_SERVICES_ONLY && !process.env.PORTHOLE_LOG_CLUSTERS_ONLY && !process.env.PORTHOLE_PIPELINES_ONLY && !process.env.PORTHOLE_GENAI_ONLY && !process.env.PORTHOLE_NOTEBOOKS_ONLY && !process.env.PORTHOLE_METRIC_RULES_ONLY && !process.env.PORTHOLE_SLO_ONLY && !process.env.PORTHOLE_ERASURE_ONLY && !process.env.PORTHOLE_API_ONLY && !process.env.PORTHOLE_DASHBOARD_ONLY && !process.env.PORTHOLE_EXPORT_ONLY && !process.env.PORTHOLE_MIGRATION_ONLY && !process.env.PORTHOLE_PROTOCOL_ONLY && !process.env.PORTHOLE_INGEST_ONLY && !process.env.PORTHOLE_ACCESS_ONLY && !process.env.PORTHOLE_TRACE_ONLY && (process.env.PORTHOLE_HEALTH_ONLY==='1' || !process.env.PORTHOLE_AUDIT_ONLY && !process.env.PORTHOLE_STOCK_ONLY)) {
    const {healthBrowser}=await import('./porthole/health.mjs')
    await healthBrowser({origin,cookie,name:'setup-notices-off',path:'/setup',contains:'Independent notices off — incomplete coverage'})
   }
@@ -155,7 +158,9 @@ try {
   const home = await fetch(`${origin}/app`, { headers: { cookie } })
   assert.equal(home.status, 200)
   assert.match(home.headers.get('content-type'), /^text\/html/)
-  const linked = [...(await home.text()).matchAll(/<link rel="stylesheet" href="(\/[^"]+)"/g)].map(match => match[1])
+  const homeHtml = await home.text()
+  if (checkDemo) assert.doesNotMatch(homeHtml, /class="fall-bar (?:done|slow)"/)
+  const linked = [...homeHtml.matchAll(/<link rel="stylesheet" href="(\/[^"]+)"/g)].map(match => match[1])
   assert.ok(linked.length >= 2, 'the home links the theme and the look')
   for (const href of linked) {
     const sheet = await fetch(`${origin}${href}`)
@@ -172,8 +177,28 @@ try {
   assert.equal(foreignOwner.status,303)
   const foreignCookie=foreignOwner.headers.getSetCookie().map(value=>value.split(';')[0]).join('; ')
   assert.equal((await fetch(origin+'/auth/session',{headers:{cookie:foreignCookie}})).status,200)
-  await restartWorker(()=>{persist=originalStore})
+  if (checkDemo) {
+   // The tagged demo wrapper seeds after the native owner exists. Use the
+   // isolated store, then check the same signed-in entry and its real trace.
+   await restartWorker(()=>{demoMode=true})
+   const demoHome=await fetch(origin+'/app',{redirect:'manual',headers:{cookie:foreignCookie}})
+   assert.equal(demoHome.status,200)
+   const html=await demoHome.text()
+   const tracePath=html.match(/href="(\/app\/traces\/[a-f0-9]{32})"/)?.[1]
+   assert.ok(tracePath && /class="fall-bar slow"/.test(html))
+   const trace=await fetch(origin+tracePath.replace('/app/traces/','/api/porthole/v1/traces/'),{headers:{cookie:foreignCookie}})
+   assert.equal(trace.status,200)
+   assert.ok((await trace.json()).spans.some(span=>span.depth>1))
+   const notebooks=await fetch(origin+'/api/porthole/v1/notebooks',{headers:{cookie:foreignCookie}})
+   assert.equal(notebooks.status,200)
+   assert.ok((await notebooks.json()).notebooks.length>0)
+  }
+  await restartWorker(()=>{persist=originalStore;demoMode=false})
   assert.equal((await fetch(origin+'/auth/session',{headers:{cookie:foreignCookie}})).status,401)
+  if (appHomeOnly) {
+   console.log('APP-HOME passed: demo lands on a retained trace and the ordinary install opens empty')
+   break runtime
+  }
   const {fixture}=await import('./porthole/fixture.mjs')
   const helpers=fixture({origin,sql,restartWorker,sessionSecret:'runtime-session-secret-1234567890123456'})
   cookie=await helpers.freshOwner()
