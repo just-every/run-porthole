@@ -1,7 +1,7 @@
 {
   "version": "0.1.2",
   "previousVersion": "0.1.1",
-  "publicReleaseNotes": "rer 0.2.175: setup finishes inside an agent sandbox that refuses ps",
+  "publicReleaseNotes": "rer 0.2.176: setup finishes inside an agent sandbox that refuses ps",
   "migrations": [],
   "breaking": false,
   "agentUpdateInstructions": "Back up the installation, update to the tagged source, and rebuild. No database migrations are required."
