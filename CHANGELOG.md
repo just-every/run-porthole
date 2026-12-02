@@ -2,7 +2,7 @@
 
 ## 0.1.2 (2 Dec 2026)
 
-- rer 0.2.176: setup finishes inside an agent sandbox that refuses ps
+- rer 0.2.177: setup finishes inside an agent sandbox that refuses ps
 
 ## 0.1.1 (30 Nov 2026)
 
