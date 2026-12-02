@@ -1,5 +1,9 @@
 # Changes
 
+## 0.1.2 (2 Dec 2026)
+
+- rer 0.2.175: setup finishes inside an agent sandbox that refuses ps
+
 ## 0.1.1 (30 Nov 2026)
 
 - The demo opens on Northstar Market's checkout trace, with sampled latency and retained query, log, profile, and deploy evidence.

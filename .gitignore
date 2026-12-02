@@ -17,3 +17,5 @@ dist/
 rer-package/
 delivery-artifact/
 src/routeTree.gen.ts
+
+.rer-home/

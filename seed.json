@@ -1,7 +1,7 @@
 {
   "id": "porthole",
   "name": "Porthole",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "maturity": "technical-foundation-not-product",
   "category": "observability",
   "spine": {
