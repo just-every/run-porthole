@@ -1125,7 +1125,7 @@
       "executable": false
     },
     "public/porthole/services.css": {
-      "sha256": "1cd5d5e17a270e6770828c2f5703aa006b1f55a36273417c121e7a8792707a3a",
+      "sha256": "e5a6be060a048b22e37fb448c1525ca7a1c8adbde9f09cc9a3e6b046c49056bc",
       "executable": false
     },
     "public/rer-theme.css": {
@@ -5528,8 +5528,16 @@
       "sha256": "657188cc733e801b82bd5f94a9dff10ba6d2819d6487d02b5f41b0a3487ca2e0",
       "executable": false
     },
+    "src/porthole/services/bar.tsx": {
+      "sha256": "e820140a947032db3cdf4a3f03858f85c7ee9fb6f19502b59858e2d6bf76eeb7",
+      "executable": false
+    },
+    "src/porthole/services/dependencies.ts": {
+      "sha256": "1e515f6a909768479c57c10314d1302a258f91fc31e66a1ef952eb5177fb5eb2",
+      "executable": false
+    },
     "src/porthole/services/http.ts": {
-      "sha256": "3e19f07ed4a80be618ed2b4246c063dc6cb25645f23c0157981d62eccfb73eb0",
+      "sha256": "53155985543d1d589d9daaea7aaa690304377072f0f8382bef9c6cb3acabab5a",
       "executable": false
     },
     "src/porthole/services/model.ts": {
@@ -5541,7 +5549,7 @@
       "executable": false
     },
     "src/porthole/services/page.ts": {
-      "sha256": "5d2b3086b57ac1942236918f2ebf61b71d6f7a68de72b810559e48d894e7848a",
+      "sha256": "56af0ebff7cb9e82ffb46c281c4ff670963d4858c488a9bcba08f96324a32f68",
       "executable": false
     },
     "src/porthole/services/read.ts": {

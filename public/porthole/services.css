@@ -1,7 +1,11 @@
 /* Loaded only by the Services documents. Keep the shared frame for form controls. */
 html.rer-themed body > .topbar { margin: 0; flex-wrap: wrap; }
-html.rer-themed .topbar .rer-brand { margin: 0; color: var(--ink); font: 880 32px/1 var(--sans); letter-spacing: -.035em; }
-.rer-themed .topbar .rer-brand::before { width: 50px; height: 50px; }
+html.rer-themed .topbar .range { margin: 0; color: var(--ink); }
+.topbar .views { flex-wrap: wrap; }
+.topbar .operations { margin-left: auto; }
+.topbar .who { flex: 0 1 auto; min-width: 0; max-width: 100%; margin-left: 0; }
+.topbar .who-text { min-width: 0; }
+.topbar .who-text b { white-space: normal; overflow-wrap: anywhere; }
 .topbar .views button {
  anchor-name: --more; width: auto; min-height: 44px; padding: 0 12px; background: transparent;
  color: var(--ink-2); font: 600 16px/1 var(--sans); cursor: pointer;
@@ -12,12 +16,12 @@ html.rer-themed .topbar .rer-brand { margin: 0; color: var(--ink); font: 880 32p
 }
 .topbar .views button:hover, #more a:hover { background: var(--field); }
 #more {
- position: fixed; inset: 64px auto auto min(32vw, 100vw - 250px); margin: 0;
+ position: fixed; inset: 64px 16px auto auto; margin: 0;
  width: min(240px, 90vw); max-height: min(75vh, 100dvh - 128px); padding: 10px;
  border: 1px solid var(--line-2); border-radius: var(--radius); box-shadow: var(--shadow);
 }
 @supports (top: anchor(bottom)) {
- #more { position-anchor: --more; inset: anchor(bottom) anchor(right) auto auto; }
+ #more { position-anchor: --more; inset: anchor(bottom) max(8px, min(anchor(right), 100vw - 248px)) auto auto; }
 }
 #more :is(a,strong) { display: flex; }
 #more strong { font-size: 14px; color: var(--muted); padding: 8px 12px; }
@@ -25,7 +29,7 @@ html.rer-themed .topbar .rer-brand { margin: 0; color: var(--ink); font: 880 32p
 html.rer-themed :focus-visible { outline: 3px solid var(--helio-ink); outline-offset: 2px; }
 
 html.rer-themed main.services {
- margin: 0 auto; max-width: 1440px; padding: 32px clamp(16px, 3vw, 48px);
+ margin: 0 auto; max-width: 1440px; padding: 26px var(--gutter-app);
  border: none; border-radius: 0; box-shadow: none;
  display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center;
 }
@@ -43,17 +47,22 @@ html.rer-themed main.services {
 .metrics {
  display: grid; align-items: center; gap: 16px; padding: 12px 64px 12px 20px;
  grid-template-columns: 1.6fr 1fr .72fr .6fr 2.3fr .9fr;
- font-variant-numeric: tabular-nums;
 }
-.metrics > * { min-width: 0; }
-.metrics > :is(:nth-child(3),:nth-child(4)) { text-align: right; }
-.metrics > :nth-child(5) { margin-inline: 16px; }
+.metrics > *, .identity > * { min-width: 0; }
+.identity { display: grid; grid-column: span 2; grid-template-columns: subgrid; align-items: center; }
+.quantity, .latency { font-variant-numeric: tabular-nums; }
+.metrics .quantity, .headings > :is(:nth-child(3),:nth-child(4)) { text-align: right; }
+.metrics .latency, .headings > :nth-child(5) { margin-inline: 16px; }
 .headings { background: var(--field); border-radius: 10px 10px 0 0; font-size: 14px; font-weight: 600; color: var(--ink-2); }
 .metrics small { display: block; font-size: 14px; color: var(--muted); }
-.metrics .sr, .metrics span small { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
-html.rer-themed main.services a.service-name { font-size: 17px; font-weight: 720; text-decoration: underline; text-decoration-color: var(--slate-5); color: var(--ink); }
-html.rer-themed main.services a.service-name:hover { text-decoration-color: currentColor; color: var(--helio-ink); }
-.team { justify-self: start; background: var(--ink); color: var(--sea); font: 500 14px/1.5 var(--mono); padding: 1px 8px; border-radius: 4px; }
+.metrics span small { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+html.rer-themed main.services :is(a.service-name,.node a) { font-size: 16px; font-weight: 650; text-decoration: underline; text-decoration-color: var(--slate-5); color: var(--ink); }
+html.rer-themed main.services :is(a.service-name,.node a):hover { text-decoration-color: currentColor; color: var(--helio-ink); }
+.tag.team {
+ box-sizing: border-box; justify-self: start; max-width: 100%; height: auto; min-height: 26px;
+ white-space: normal; padding: 3px 7px; font-size: 14px; line-height: 1.25;
+}
+.reason { font: 400 14px/1.35 var(--sans); color: var(--muted); }
 .latency { display: grid; grid-template-columns: minmax(0,1fr) 110px; align-items: center; gap: 12px; }
 .latency b { grid-column: 2; text-align: right; font-weight: 600; }
 .age { text-align: left; font-size: 15px; color: var(--muted); }
@@ -62,30 +71,76 @@ html.rer-themed main.services a.service-name:hover { text-decoration-color: curr
 .entry summary::after { margin-left: 0; }
 .entry summary:hover, .entry:has(details[open]) .metrics { background: var(--helio-pale); }
 .entry details[open] summary::after { transform: rotate(225deg); }
-.report, .dependencies { max-width: 860px; }
-.entry .report { padding: 0 20px 20px; }
-.report form { max-width: 560px; }
-.report li, .dependencies li { margin: 8px 0; }
-.services :is(ul,ol) { padding-left: 22px; }
 
+/* The disclosure and the linked snapshot share the same evidence. */
+.report { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+.entry .report { padding: 20px; background: var(--field); border-radius: 0 0 10px 10px; }
+.report > :is(header,.network,.review,section:last-child) { grid-column: 1 / -1; }
+.report > section { padding: 18px; border-radius: var(--card-radius); border: 1px solid var(--line); background: var(--surface); }
+html.rer-themed .report :is(h2,h3,h4) { margin: 18px 0 8px; }
+html.rer-themed .report :is(h2,h3):first-child { margin-top: 0; }
+.report h3 { font-size: 17px; }
+.report h4 { color: var(--ink-2); break-after: avoid; }
+html.rer-themed .report :is(p,dl,ul,ol) { font-size: 15px; margin: 0 0 10px; }
+html.rer-themed .report :is(p,ul,ol):last-child { margin-bottom: 0; }
+.report form { max-width: 560px; }
+.report li { margin: 8px 0; }
+.report :is(ul,ol) { padding-left: 22px; }
+.network { columns: 28rem 2; column-gap: 36px; }
+.network > :is(h3,p:nth-child(2)) { column-span: all; }
+.network :is(p,li) { break-inside: avoid; }
+
+/* One group per scoped service ID. */
+.dependency-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin: 22px 0 14px; }
+html.rer-themed .dependency-heading h2 { margin: 0; }
+.dependency-heading span, .connections small, .connections .quantity { color: var(--muted); font-size: 14px; }
+.connections, .connections ul { list-style: none; margin: 0; padding: 0; }
+.connections { border: 1px solid var(--line-2); border-radius: var(--card-radius); box-shadow: var(--card-shadow); }
+.source { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2fr); align-items: start; padding: 0 20px; }
+.source + .source { border-top: 1px solid var(--line-2); }
+.node { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+.source > .node { padding: 12px 12px 12px 0; }
+.connection { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 16px; align-items: center; min-height: 26px; padding: 12px 0; }
+.connection + .connection { border-top: 1px solid var(--hair); }
+.arrow { color: var(--helio-ink); font: 600 18px/1 var(--sans); }
+
+@media (max-width: 1023px) {
+ .topbar .operations { order: 7; flex: none; }
+ .topbar .range { flex: 1 1 auto; }
+ .topbar .who { margin-left: auto; }
+}
 @media (max-width: 960px) {
  html.rer-themed main.services { display: block; padding-top: 20px; }
  .catalog { border: none; box-shadow: none; }
  .headings { display: none; }
  .entry { border: 1px solid var(--line-2); border-radius: 10px; margin-bottom: 12px; }
- .entry .metrics { grid-template-columns: 1fr 1fr 1.75fr; padding: 14px; gap: 12px; border-radius: 10px; }
- .metrics > div { grid-column: span 2; }
- .team { margin-right: 32px; }
- .metrics .sr, .metrics span small { position: static; clip-path: none; width: auto; height: auto; }
- .metrics > :is(:nth-child(3),:nth-child(4)), .age, .latency b { text-align: left; }
- .metrics .latency { grid-column: 1 / -1; grid-row: 3; margin-inline: 0; grid-template-columns: auto 1fr auto; }
- .latency b { grid-column: 3; }
+ .entry .metrics { grid-template-columns: 1fr 1fr 1.4fr; padding: 14px; gap: 12px; border-radius: 10px; }
+ .identity { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; grid-column: 1 / -1; margin-right: 36px; }
+ .metrics span small { position: static; clip-path: none; width: auto; height: auto; }
+ .metrics .quantity, .age, .latency b { text-align: left; }
+ .metrics .latency { grid-column: 1 / -1; grid-row: 3; margin-inline: 0; grid-template-columns: auto minmax(0,1fr) auto; }
+ .latency b { grid-column: 3; grid-row: 1; }
+ .reason { grid-column: 1 / -1; grid-row: 2; }
  .entry summary { right: 2px; }
 }
-@media (max-width: 640px) {
- html.rer-themed .topbar .rer-brand { font-size: 26px; }
- .rer-themed .topbar .rer-brand::before { width: 38px; height: 38px; }
- .topbar .views { margin: 0 -10px; }
+@media (max-width: 720px) {
  .services .actions { font-size: 14px; gap: 8px 14px; }
- .entry .report { padding: 0 14px 14px; }
+ .report { grid-template-columns: minmax(0,1fr); gap: 10px; }
+ .entry .report, .report > section { padding: 14px; }
+ .source { grid-template-columns: minmax(0,1fr); padding: 0 14px; }
+ .source > .node { padding: 12px 0 6px; }
+ .node, .connection { gap: 6px 9px; }
+ .connection { padding: 9px 0; font-size: 15px; }
+ .connection small { display: block; }
+ html.rer-themed main.services .node a { font-size: 15px; }
+}
+@media (max-width: 599px) {
+ .topbar { row-gap: 4px; }
+ .topbar .operations { margin-right: -10px; }
+ .topbar .range { flex-basis: 50%; }
+ .topbar .views:not(.operations) { justify-content: space-between; }
+}
+@media (max-width: 384px) {
+ .topbar .views a { padding: 0 6px; font-size: 14px; }
+ .topbar .brandmark span { font-size: 23px; }
 }

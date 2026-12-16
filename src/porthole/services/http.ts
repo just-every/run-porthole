@@ -33,7 +33,7 @@ export async function servicesResponse(request:Request,env:Bindings):Promise<Res
   if(request.method==='GET'){
    const members=candidates.filter(m=>service&&scopeWithin({services:[service.service],environments:[service.environment],teams:[service.team]},JSON.parse(m.scope)))
    if(base===evidenceRoot)return json(view.evidence)
-   return html?servicesPage(view,id,config,owner,members):json(id?{...service,evidence:{...view.evidence,network:view.evidence.network.filter(n=>n.key===service!.key),messaging:view.evidence.messaging.filter(n=>n.scope===service!.key)},coverage:view.coverage,edges:view.edges.filter(e=>e.from===id||e.to===id),names:view.names,snapshot:view.snapshot,from:view.from,through:view.through,budget:view.budget,backend:view.backend}:view)
+   return html?servicesPage(view,id,config,owner,members,{header:{viewer:actor.session.operator,demo:env.RER_DEMO==='1'}}):json(id?{...service,evidence:{...view.evidence,network:view.evidence.network.filter(n=>n.key===service!.key),messaging:view.evidence.messaging.filter(n=>n.scope===service!.key)},coverage:view.coverage,edges:view.edges.filter(e=>e.from===id||e.to===id),names:view.names,snapshot:view.snapshot,from:view.from,through:view.through,budget:view.budget,backend:view.backend}:view)
   }
   const data=await input(request)
   if(Object.keys(data).some(k=>!['revision','ownerRef','runbook','repository','criticality','confirm'].includes(k)))fail('invalid_service_metadata',400)
@@ -56,5 +56,5 @@ export async function servicesResponse(request:Request,env:Bindings):Promise<Res
    .bind(id,service!.service,service!.environment,service!.team,revision+1,ownerRef,repository,runbook,criticality,actor.member.operatorId,now,'active',...actor.args,...proof.args,id,revision,ownerRef,ownerRef,service!.service,service!.environment,service!.team).run()
   if(!saved.meta.changes)fail('service_revision_or_authority_changed',409)
   return html?new Response(null,{status:303,headers:{...privateHeaders,location:settings+'/'+id}}):json({id,revision:revision+1,ownerRef,repository,runbook,criticality,state:'active'},201)
- }catch(error){const known=error instanceof AuthError||error instanceof IntakeError,status=known?error.status:503,code=known?error.code:'services_unavailable';return html?servicesPage(undefined,undefined,false,false,[],code,status):json({error:code},status)}
+ }catch(error){const known=error instanceof AuthError||error instanceof IntakeError,status=known?error.status:503,code=known?error.code:'services_unavailable';return html?servicesPage(undefined,undefined,false,false,[],{error:code,status}):json({error:code},status)}
 }
