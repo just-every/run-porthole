@@ -1,5 +1,10 @@
 # Changes
 
+## 0.1.3 (17 Dec 2026)
+
+- Compare requests, errors and p95 latency across services, then expand a row to inspect evidence or follow a link back to the trace. Services groups dependencies by source and shows when retained spans provide no request latency.
+- Back up the installation, update from v0.1.2 to v0.1.3 and rebuild. No migrations or settings changes are required. Open Services from Traces and check the evidence for a service. To roll back, rebuild v0.1.2 with the same data and settings.
+
 ## 0.1.2 (2 Dec 2026)
 
 - rer 0.2.177: setup finishes inside an agent sandbox that refuses ps
