@@ -27,6 +27,7 @@ export function hero(links: Links): string {
   const pods = [1, 2, 3, 4, 5, 6].map(i => plate({ name: `hero-pod-${i}`, widths: [236, 472, 708], sizes: '50vw', alt: '', width: 236, height: 324 })).join('')
   return `<section class="hero" aria-labelledby="hero-title">${siteHeader(links)}`
     + `<div class="hero-copy"><h1 id="hero-title"><span class="l1">Know why it’s slow.</span> <span class="l2">Fix it fast.</span></h1>`
+    + '<p class="in-development"><strong>In development.</strong> Porthole cannot find why a request is slow, alert you or fix it yet.</p>'
     + '<p class="hero-sub">Porthole collects every trace, metric, log and profile, follows each slow request to the query or deploy behind it, readies the fix, and archives your logs in your own bucket.</p>'
     + '<p class="hero-free">100% free, open source alternative to <b>Datadog</b>, <b>New Relic</b> and <b>Grafana Cloud</b></p>'
     + `<div class="hero-actions"><a class="pill" href="${links.run}">Run Porthole${arrow}</a><span class="hero-links"><a class="text-link" href="${links.demo}">Try the demo</a><a class="text-link" href="${links.docs}">Read the docs</a></span></div></div>`

@@ -17,7 +17,7 @@ import { closing } from './sections/closing'
 import { sharedStyles } from '../look'
 
 const title = 'Porthole: know why it’s slow, fix it fast'
-const description = 'Porthole collects every trace, metric, log and profile, follows each slow request to the query or deploy behind it, readies the fix, and archives your logs in your own bucket. 100% free, open source alternative to Datadog, New Relic and Grafana Cloud.'
+const description = 'In development: open source production monitoring. Porthole cannot find why a request is slow, alert you or fix it yet.'
 
 /** The approved homepage (page-s1): the hero, ten sections and the footer, as static HTML. */
 export function homePage(run: RunData, styles: string[], contract: boolean): string {

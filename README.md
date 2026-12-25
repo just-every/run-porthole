@@ -2,9 +2,9 @@
 
 Know whether production is healthy, why it is not, and what changed.
 
-100% free, open source alternative to Datadog, New Relic, Grafana Cloud, Dynatrace.
-
 Porthole is a new seed on the Base technical foundation. The observability product is the target in [CONTRACT.md](CONTRACT.md) and [ACCEPTANCE.md](ACCEPTANCE.md); all product clauses are missing. This starting tree provides the shared Lobby, owner sign-in, setup, D1 and local development mail suppression. Product design and build rounds follow later.
+
+100% free, open source alternative to Datadog, New Relic, Grafana Cloud, Dynatrace.
 
 ## Run locally
 
