@@ -3,17 +3,17 @@
 
 | Claim | Section | Clauses | Status |
 | --- | --- | --- | --- |
-| Porthole collects every trace, metric, log and profile | 01 hero | `PORT-001` partial; `PORT-009` missing; `PORT-011` partial; `PORT-014` missing; `PORT-015` missing | partial |
-| It follows each slow request to the query or deploy behind it | 01, 03 | `PORT-009` missing; `PORT-016` missing; `PORT-022` missing | missing |
+| Porthole collects every trace, metric, log and profile | 01 hero | `PORT-001` partial; `PORT-009` partial; `PORT-011` partial; `PORT-014` missing; `PORT-015` missing | partial |
+| It follows each slow request to the query or deploy behind it | 01, 03 | `PORT-009` partial; `PORT-016` missing; `PORT-022` missing | partial |
 | It readies the fix (a rollback a named person approves) and proves recovery against the SLO | 01, 04 | `PORT-028` missing; `PORT-029` missing; `PORT-021` partial | partial |
 | Logs are archived in the customer's own bucket (R2, Parquet), readable without Porthole | 01, 09, 11 | `PORT-013` missing; `PORT-061` partial | partial |
 | An alternative to Datadog, New Relic and Grafana Cloud | 01 | `PORT-024` missing; `PORT-039` missing; `PORT-040` missing; `PORT-041` missing | missing |
 | Every service is discovered from its own traffic with owner, rate, p95 and errors, on one service map | 02 | `PORT-008` partial; `PORT-001` partial | partial |
 | Services keep their OpenTelemetry SDKs and the Datadog Agent unchanged | 02, 10 | `PORT-001` partial; `PORT-002` missing | partial |
-| A trace opens down to its slow span, the query, its plan (Seq Scan, rows removed) and the deploy that changed it | 03 | `PORT-009` missing; `PORT-016` missing; `PORT-022` missing | missing |
+| A trace opens down to its slow span, the query, its plan (Seq Scan, rows removed) and the deploy that changed it | 03 | `PORT-009` partial; `PORT-016` missing; `PORT-022` missing | partial |
 | A log line is linked to its trace by traceparent | 03, 09 | `PORT-011` partial | partial |
 | A profile shows where the slow span's time went (off-CPU, pgx Query) | 03 | `PORT-015` missing | missing |
-| Slow traces are compared with the baseline by attribute (db.statement, service.version) | 03 | `PORT-009` missing; `PORT-085` missing | missing |
+| Slow traces are compared with the baseline by attribute (db.statement, service.version) | 03 | `PORT-009` partial; `PORT-085` missing | partial |
 | A p95 monitor fires and pages the on-call through Oncall and Slack | 04 | `PORT-019` missing; `PORT-020` missing; `PORT-051` missing; `PORT-066` missing | missing |
 | The agent tests causes and posts the one that held with its cited queries, Spool errors included | 04 | `PORT-028` missing; `PORT-050` missing | missing |
 | The readied rollback rebuilds the index without changing data, after a person approves it in Slack | 04 | `PORT-029` missing; `PORT-077` missing | missing |
@@ -41,7 +41,7 @@
 
 These are contract statuses, not a claim that a partial or missing capability is complete. Read the [product contract](/docs/contract) for requirements, named journeys and remaining work.
 
-10 done, 20 partial, 69 missing; 99 total.
+10 done, 21 partial, 68 missing; 99 total.
 
 | Clause | Capability | Status |
 | --- | --- | --- |
@@ -68,7 +68,7 @@ These are contract statuses, not a claim that a partial or missing capability is
 | PORT-006 | Technology integration library | missing |
 | PORT-007 | Infrastructure and Kubernetes explorer | missing |
 | PORT-008 | APM and service catalog | partial |
-| PORT-009 | Trace explorer | missing |
+| PORT-009 | Trace explorer | partial |
 | PORT-010 | Sampling that keeps what matters | partial |
 | PORT-011 | Log management | partial |
 | PORT-012 | Log pipelines | missing |

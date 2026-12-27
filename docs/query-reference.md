@@ -64,6 +64,50 @@ The lower-level records door is `GET /api/porthole/v1/ingest/records` with the
 native fields as query parameters. Credentials still belong only in headers.
 The POST query door keeps query literals out of the URL.
 
+## Investigate a slow request in Explore
+
+In `/app/explore`, choose **Browse retained traces by duration** or run a
+trace query with the service, environment, team and times you need. The
+list groups the returned span records by trace ID. It ranks requests by the
+duration of a single, unambiguous root. A trace without one stays visible
+under **Unresolved traces**. The observed window runs from the earliest
+start to the latest end and can extend beyond the request.
+
+Open **Filter and compare**. For example, enter an exact operation name
+and a minimum root duration of `700` ms. An operation can match any visible
+span in the trace. For a comparison by build, supply the exact attribute
+name used by your instrumentation, such as `service.version`. The view
+counts root values, checking span attributes before resource attributes.
+Shorter requests with the same root operation, service, environment and team
+form the baseline. A different operation supplies no baseline. A difference
+in the distribution alone cannot establish a cause.
+
+These controls (`operation`, `minMs`, `attribute`) apply **only to the
+current browser page**. They do not change the stored query, API filters
+or SQL span percentiles. A time filter, service filter or page break can
+separate a span from its parent. Use **Next page** to continue. A trace
+may occur on several pages, so adding the page counts can overcount it.
+
+- **Open waterfall** reads the original trace ID at the same snapshot,
+  across all retained spans visible to you, up to the trace read limit.
+  For each parent, coverage counts time inside at least one attached
+  direct child. Overlap counts time inside at least two, once even when
+  three overlap. The remainder can include work, waiting or missing spans.
+  Detached spans and conflicting versions are shown separately. A later
+  version with different content does not replace an earlier one.
+- **Logs for this trace** queries logs in the observed trace window at
+  the same snapshot. **Logs for this span** also matches the span ID.
+  Matching uses recorded IDs on each log page. A page without matches
+  can still have a continuation. **Back to waterfall** and **Back to
+  results** retain the original search.
+- Copy **Link to this filtered snapshot** or bookmark its destination to
+  reopen the same filters, times and page. **Refresh from first page** and
+  **Check for later spans** read newly completed records. The original
+  link stays pinned, subject to current visibility and retention. From a
+  newer waterfall, return to the original page or compare the same filters
+  from the first page at the new snapshot. These
+  local links do not import a saved view or preserve expired data.
+
 ## Supported text syntax
 
 These are bounded selectors and aggregates over retained records. Unsupported

@@ -125,7 +125,10 @@ Kafka client or deployment; missing framework/context boundaries remain gaps.
 
 ## Read and diagnose
 
-Open `/app/traces`, paste an original 32-hex trace ID, and open its retained
+Open `/app/traces` and choose **Browse retained traces** to
+[compare slow requests in Explore](/docs/v1/query-reference#investigate-a-slow-request-in-explore).
+Supply the snapshot number to repeat an earlier read. If you already
+have an original 32-hex trace ID, paste it to open its retained
 waterfall. `/api/porthole/v1/traces/<trace-id>` exposes the same graph to native
 sessions or scoped read credentials. Both enforce current service, environment
 and team grants and immediate credential revocation. Finance readers cannot

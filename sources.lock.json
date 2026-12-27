@@ -325,7 +325,7 @@
       "executable": false
     },
     "ACCEPTANCE.md": {
-      "sha256": "5e84cc52d41afbcfab3d797c19141efc0047ceeb0ec353ddb419ddf3361a6986",
+      "sha256": "589de09c70538a9a4baff4ed47a4698650290aed4ce12088094b9a9459b3a620",
       "executable": false
     },
     "agent-surface.json": {
@@ -429,7 +429,7 @@
       "executable": false
     },
     "CONTRACT.md": {
-      "sha256": "12511e0888d2649f80d5cab64bf7d57f09996629395f64580f6d05ec4f72dc91",
+      "sha256": "e0dcf2ca482ba90247d4168a0d2552e728b173cf87799a3c7f864e6da0f2b762",
       "executable": false
     },
     "DEMO.md": {
@@ -461,7 +461,7 @@
       "executable": false
     },
     "docs/CLAIMS.md": {
-      "sha256": "c373865093e8d616558a8351ca7ef49fc14bb53e3ab1cdea27edc0a3e4a3e22b",
+      "sha256": "0918987e0a9552df26e28adec1a8ed82720a29f0a8c119275db4c93ea2a8035f",
       "executable": false
     },
     "docs/collector-install.md": {
@@ -497,7 +497,7 @@
       "executable": false
     },
     "docs/instrumentation.md": {
-      "sha256": "f98e6c1307aa3e8dcd7785aa33fd26bedfdb44ac7319be8ac8f053453cc78fe8",
+      "sha256": "1ade7a9141929713fd400aea9ca272fa5b5bdde2e21006c956c76e6040907753",
       "executable": false
     },
     "docs/log-pipelines.md": {
@@ -541,7 +541,7 @@
       "executable": false
     },
     "docs/query-reference.md": {
-      "sha256": "2ac58ba7261231510e69edad7c702186f06dc4a74bd4858dab8570de8f579c50",
+      "sha256": "434e6972cb216d13c19c60f3e9877eeed7d5c074dba697b29e333a980ce1bb85",
       "executable": false
     },
     "docs/recovery.md": {
@@ -1122,6 +1122,10 @@
     },
     "public/porthole/operations.css": {
       "sha256": "7b80c9750f8dc456fb6f4ff41b3ab180be83630784b4a7b68fa2385b7f19384d",
+      "executable": false
+    },
+    "public/porthole/traces.css": {
+      "sha256": "73b46a60541a7f8a373e4ddc5426f858d9a938d6258c9529298343f750d66073",
       "executable": false
     },
     "public/rer-theme.css": {
@@ -5477,7 +5481,7 @@
       "executable": false
     },
     "src/porthole/query/http.ts": {
-      "sha256": "1e062bb5934fcef4ee59e7313a502209da26275774b54876cf7baf1ae5ada6f8",
+      "sha256": "b860b3dd0d1b4b5e8f431b6d1fc1da9a646df4beb9e01cde7fbd21003db534fa",
       "executable": false
     },
     "src/porthole/query/range/evaluate.ts": {
@@ -5600,20 +5604,36 @@
       "sha256": "7de9e36c7adf3349181444cd3cf949bed324767ac1a363460b35d17425560261",
       "executable": false
     },
+    "src/porthole/traces/compare.ts": {
+      "sha256": "e8bf274367e479467925e8bf7078f5347e138c69bfaee82c4fc1c3d3a4d97222",
+      "executable": false
+    },
+    "src/porthole/traces/explore.ts": {
+      "sha256": "d5c3a08758a03e5e1ef1563771dc89ae1df0648ed1914121fc12f95b4a318a41",
+      "executable": false
+    },
     "src/porthole/traces/graph.ts": {
       "sha256": "963c5096ace0f058396ee0ff4d3646eb5924523f9d42d3cd83b624ee82f23e21",
       "executable": false
     },
     "src/porthole/traces/http.ts": {
-      "sha256": "81486d95f39b049f137ea3abe9781e5d412e1e85c64d756711fb91dd8a2fcd3a",
+      "sha256": "0dcbb0f764eb92512a48daa7a863e2b00e163e0da1c7001567c5f16d6cf34ad0",
+      "executable": false
+    },
+    "src/porthole/traces/links.ts": {
+      "sha256": "15c2c0b58c40ae5d08cdb59554c170f7162b34c2ffa119a624bc8b9d44b4c163",
       "executable": false
     },
     "src/porthole/traces/page.ts": {
-      "sha256": "dd0bc2b19cc5f6a54dea7311ea0552dfb93406d13954b0939dd46ca3a8f6045d",
+      "sha256": "76277f92c460c470a2710c485c40e2d238898ec2ebbb4740d253056e20393c2f",
       "executable": false
     },
     "src/porthole/traces/policy.ts": {
       "sha256": "09c51cd4a3c7400961d2979121718f5ab2bb8c63d9f1633784fbadcfad306080",
+      "executable": false
+    },
+    "src/porthole/traces/timing.ts": {
+      "sha256": "2e75e4c9366b190f9a31e93e44752734ff369055f1a14536d34c80cbc281c0bc",
       "executable": false
     },
     "src/router.tsx": {
@@ -5813,7 +5833,7 @@
       "executable": false
     },
     "src/ui/home.tsx": {
-      "sha256": "80786c7606962df8cdbd861755231133d59029ee4c45b05dd49d873b543f3bc0",
+      "sha256": "ceec073f7a0256260c4edfb12f18aa22018a61bd988a0aa37af2762975f93a5d",
       "executable": false
     },
     "src/ui/icons.tsx": {
@@ -6198,6 +6218,10 @@
     },
     "tests/porthole/terraform.mjs": {
       "sha256": "5f21155b85921d892a609d4161da36a164ce541f459fd14c307ced27a2d4fa62",
+      "executable": false
+    },
+    "tests/porthole/trace-explorer.test.mjs": {
+      "sha256": "659b731341a81e4f832b4b8309f85d626cca36ce25580a973fd3ecf8a2b4f01d",
       "executable": false
     },
     "tests/porthole/traces.mjs": {

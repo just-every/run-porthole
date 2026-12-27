@@ -1,0 +1,30 @@
+/* Keep the native document frame. Use one aligned scale for every span,
+   including when the labels stack above the tracks on a narrow display. */
+.rer-themed main:has(.trace-explorer) { max-width: 1060px; }
+.trace-explorer { font-variant-numeric: tabular-nums; }
+.trace-explorer h2, .trace-explorer h3 { line-height: 1.35; margin: 0 0 8px; }
+.trace-explorer h2 { font-size: 22px; }
+.trace-explorer h3 { font-size: 17px; }
+.trace-explorer pre, .trace-explorer code { font-size: 14px; }
+.trace-explorer summary { cursor: pointer; padding: 8px 0; }
+.trace-explorer :target { outline: 2px solid var(--rer-focus); outline-offset: 4px; scroll-margin: 16px; }
+.trace-explorer .trace-filter { display: grid; align-items: end; grid-template-columns: repeat(3,minmax(0,1fr)) minmax(160px,0.85fr); margin-bottom: 20px; }
+.trace-filter label { font-size: 15px; }
+.trace-summary, .trace-warning { border-left: 4px solid var(--rer-link); padding: 4px 0 4px 16px; margin-bottom: 24px; }
+.trace-summary p, .trace-rows p, .trace-warning p { margin: 6px 0 10px; }
+.trace-summary strong { color: var(--rer-text); }
+.trace-explorer .trace-warning { color: var(--rer-text); border-color: var(--rer-partial); }
+.trace-rows { margin: 0 0 24px; padding: 0; list-style: none; }
+.trace-rows li { padding: 16px 0; border-top: 1px solid var(--rer-border); }
+.trace-meta { color: var(--rer-muted); font-size: 15px; margin: 4px 0; }
+.trace-line { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 20px; align-items: center; }
+.trace-track { font-size: 15px; }
+.trace-track svg { display: block; color: var(--rer-link); margin: 4px 0; }
+@media (max-width: 900px) {
+ .trace-explorer .trace-filter { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 640px) {
+ .trace-explorer .trace-filter, .trace-line { grid-template-columns: minmax(0,1fr); gap: 10px; }
+ .trace-explorer dl { display: block; }
+ .trace-explorer dd { margin: 0 0 8px; }
+}

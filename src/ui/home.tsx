@@ -48,7 +48,9 @@ export function AppHome({ viewer, site }: { viewer: Viewer; site: string }) {
     <AppBar viewer={viewer} views={homeViews(viewer, homePath)} query={{ placeholder: 'Search isn’t built yet', disabled: true }} alert={{ fired: false, text: 'Monitors aren’t built yet' }} />
     <main className="trace-view" id="main">
       <P95Strip ticks={['30 min ago', '25', '20', '15', '10', '5', 'now']} />
-      <TraceCard title="No traces yet" facts={`${branding.name} hasn’t received a span.`} />
+      <TraceCard title="No trace selected" facts={<>
+        <a href="/app/explore?signal=traces">Browse retained traces by duration</a> · <a href="/app/traces">Open by trace ID</a>
+      </>} />
       <Waterfall label="Trace waterfall: no spans yet" spans={ghosts(details)} />
     </main>
   </>
