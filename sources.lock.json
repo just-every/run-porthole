@@ -1125,7 +1125,7 @@
       "executable": false
     },
     "public/porthole/traces.css": {
-      "sha256": "73b46a60541a7f8a373e4ddc5426f858d9a938d6258c9529298343f750d66073",
+      "sha256": "cc52fc059f2cffb4833ade5f466b0e7ed6f56c5bce7cc5476560ae9d698880f1",
       "executable": false
     },
     "public/rer-theme.css": {
@@ -5625,7 +5625,7 @@
       "executable": false
     },
     "src/porthole/traces/page.ts": {
-      "sha256": "76277f92c460c470a2710c485c40e2d238898ec2ebbb4740d253056e20393c2f",
+      "sha256": "a864b435f5652bb0d3000e402abdbec3c2de3cb2a06addd324d5c0938980ea93",
       "executable": false
     },
     "src/porthole/traces/policy.ts": {

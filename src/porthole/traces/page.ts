@@ -30,7 +30,7 @@ function bar(span:TraceSpan,start:bigint,duration:bigint) {
  ${width?`<rect x="${x}" y="3" width="${width}" height="10" fill="currentColor"/>`:`<path d="M${x} 0v16" stroke="currentColor" vector-effect="non-scaling-stroke"/>`}</svg></div>`
 }
 
-function waterfall(graph:TraceGraph,snapshot:number,search?:URLSearchParams) {
+function waterfall(graph:TraceGraph,snapshot:number,links:(target:string,original?:string)=>string,search?:URLSearchParams) {
  const start=BigInt(graph.startTimeNs),duration=BigInt(graph.durationNs)
  const timings=childTimings(graph),root=singleRoot(graph),summary=root&&timings.get(root.spanId)
  const before=root?BigInt(root.startTimeNs)-start:0n,after=root?BigInt(graph.endTimeNs)-BigInt(root.endTimeNs):0n
@@ -50,20 +50,21 @@ function waterfall(graph:TraceGraph,snapshot:number,search?:URLSearchParams) {
  <p>Coverage counts overlapping time once. Gaps may include work, waits or missing spans. Timing alone cannot prove what blocked the request.</p>
  <a href="${e(exploreLink(logs))}">Logs for this trace</a> · Same snapshot and observed window
  </section>
- ${[...variants].map(([id,group])=>`<p id="span-${e(id)}" tabindex="-1">Conflicting identity <code>${e(id)}</code>. No version chosen. ${group.map((_,i)=>`<a href="#span-${e(id)}-${i+1}">Variant ${i+1}</a>`).join(' · ')}</p>`).join('')}
+ ${[...variants].map(([id,group])=>`<p id="span-${e(id)}" tabindex="-1">Conflicting identity <code>${e(id)}</code>. No version chosen. ${group.map((_,i)=>`<a href="#span-${e(id)}-${i+1}">Variant ${i+1}</a>`).join(' · ')}<span class="trace-selection">${links('#span-'+e(id))}</span></p>`).join('')}
  <h2>Spans in start order</h2>
  <p>All bars run on a scale of 0 to ${ms(duration)}, from first start to last end. Parent links use recorded IDs. Detached and conflicting spans are excluded from child coverage.</p>
  <ol class="trace-rows" aria-label="Spans">${graph.spans.map(span=>{
   const group=variants.get(span.spanId),variant=group?group.indexOf(span)+1:0
-  const id='span-'+e(span.spanId),timing=timings.get(span.spanId)
+  const original='span-'+e(span.spanId),id=original+(variant?'-'+variant:''),timing=timings.get(span.spanId)
   const logParams=new URLSearchParams(logs)
   logParams.set('relatedSpan',span.spanId)
-  return `<li id="${id}${variant?'-'+variant:''}" tabindex="-1">
+  return `<li id="${id}" tabindex="-1">
+   <div class="trace-selection"><strong>Selected span</strong> · Snapshot ${snapshot} <span>${links('#'+id,'#'+original)}</span></div>
    <div class="trace-line">
-    <div><h3>${e(span.service)} · ${e(span.name)}</h3><strong>${ms(span.durationNs)}</strong> · ${span.parentSpanId?span.parent?'depth '+span.depth:'detached':'root'}${variant?' · variant '+variant:''}</div>
+    <div><h3>Service ${e(span.service)} · ${e(span.name)}</h3><strong>${ms(span.durationNs)}</strong> · ${span.parentSpanId?span.parent?'depth '+span.depth:'detached':'root'}${variant?' · variant '+variant:''}</div>
     ${bar(span,start,duration||1n)}
    </div>
-   <div class="trace-meta"><code>${e(span.spanId)}</code>${span.parentSpanId?` · Parent ${span.parent?`<a href="#span-${e(span.parent)}">${e(span.parent)}</a>`:e(span.parentSpanId)}`:''}${span.copies>1?` · ${span.copies} identical copies`:''}</div>
+   <div class="trace-meta"><a href="#${id}">Span <code>${e(span.spanId)}</code></a>${span.parentSpanId?` · Parent ${span.parent?`<a href="#span-${e(span.parent)}">${e(span.parent)}</a>`:e(span.parentSpanId)}`:''}${span.copies>1?` · ${span.copies} identical copies`:''}</div>
    ${span.diagnostics.length?`<p class="trace-warning">${span.diagnostics.map(explanation).join(' · ')}</p>`:''}
    ${timing&&span!==root?timingText(timing):''}
    <details><summary>Span details · ${e(span.environment)} · ${e(span.team)}</summary>
@@ -79,17 +80,21 @@ export function tracePage(graph?:TraceGraph,snapshot?:number,status=200,error?:s
  if(error)return document('Trace unavailable',`<p role="alert">${explanation(error)}</p><p>${back}</p>${form}`,status,{forms:true})
  if(!graph||snapshot===undefined)return document('Trace waterfall',`<p>No trace selected. ${back} by elapsed time or open an original 32-character trace ID.</p>${form}<p>Only retained spans within your current service, environment and team scope are shown. <a href="/app/settings/instrumentation">Owner instrumentation policy</a> · <a href="/app/explore">Explore telemetry</a>.</p>`,200,{forms:true})
  const {traceId}=graph
+ const pinned=e(waterfallLink(traceId,snapshot,search)),later=e(waterfallLink(traceId,undefined,search))
+ // A variant number only identifies a row within its original snapshot.
+ const links=(target='',original=target)=>`<a href="${pinned}${target}">Link to this snapshot</a> · <a href="${later}${original}">Check for later spans</a>`
  const missing=graph.diagnostics.includes('missing_or_out_of_scope_parent')
  const diagnostic=graph.diagnostics.length?`<section class="trace-warning" aria-label="Propagation diagnostics">
  <h2>Propagation diagnostics</h2><p>${graph.diagnostics.map(explanation).join(' · ')}</p>
  ${missing?'Missing parents can mean broken propagation, missing retained data or a boundary outside your scope. ':''}
  ${graph.truncated?'The trace exceeded the read limit. Timing and counts cover only returned records.':'Timing reflects only visible records.'}</section>`:''
  return document('Trace waterfall',`${stylesheet}<div class="trace-explorer">
- <p>${back} · <a href="${e(waterfallLink(traceId,snapshot,search))}">Link to this snapshot</a> · <a href="${e(waterfallLink(traceId,undefined,search))}">Check for later spans</a></p>
+ <p>${back}<span class="trace-unselected"> · ${links()}</span></p>
  <p><code>${e(traceId)}</code> · Snapshot ${snapshot}</p>
  <p role="status"><strong>${e(graph.status)}</strong> — ${graph.spanCount} span ${graph.spanCount===1?'identity':'identities'}${graph.variantCount!==graph.spanCount?', '+graph.variantCount+' variants':''}, ${graph.recordCount} retained ${graph.recordCount===1?'record':'records'}.</p>
+ ${graph.spans.length?'<p class="trace-unselected">No span selected. Choose a span ID below. If you followed a span link, its ID is missing from this view.</p>':''}
  ${diagnostic}
- ${graph.spans.length?waterfall(graph,snapshot,search):'<p>No retained spans found in your current scope.</p>'}
+ ${graph.spans.length?waterfall(graph,snapshot,links,search):'<p>No retained spans found in your current scope.</p>'}
  <p>A connected retained graph does not establish complete instrumentation or upstream sampling coverage.</p>
  <p>Observed duration: ${e(graph.durationNs)} ns. <a href="/api/porthole/v1/traces/${e(traceId)}?snapshot=${snapshot}">Read this trace snapshot as JSON</a> · <a href="/app/explore">Explore telemetry</a></p>
  <details><summary>Open another trace</summary>${form}</details></div>`,status,{forms:true})

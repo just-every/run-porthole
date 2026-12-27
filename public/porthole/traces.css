@@ -8,6 +8,11 @@
 .trace-explorer pre, .trace-explorer code { font-size: 14px; }
 .trace-explorer summary { cursor: pointer; padding: 8px 0; }
 .trace-explorer :target { outline: 2px solid var(--rer-focus); outline-offset: 4px; scroll-margin: 16px; }
+.trace-selection, .trace-explorer:has(:target) .trace-unselected { display: none; }
+.trace-explorer :target > .trace-selection { display: block; margin-bottom: 8px; }
+.trace-selection > span { display: inline-block; font-size: 14px; margin-left: 12px; }
+.trace-selection a { display: inline-block; }
+.trace-line + .trace-meta { text-wrap: balance; }
 .trace-explorer .trace-filter { display: grid; align-items: end; grid-template-columns: repeat(3,minmax(0,1fr)) minmax(160px,0.85fr); margin-bottom: 20px; }
 .trace-filter label { font-size: 15px; }
 .trace-summary, .trace-warning { border-left: 4px solid var(--rer-link); padding: 4px 0 4px 16px; margin-bottom: 24px; }
@@ -24,7 +29,13 @@
  .trace-explorer .trace-filter { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @media (max-width: 640px) {
- .trace-explorer .trace-filter, .trace-line { grid-template-columns: minmax(0,1fr); gap: 10px; }
+ .rer-themed main:has(.trace-line) { padding-inline: 16px; margin-inline: 8px; }
+ .trace-explorer:has(.trace-line) p { margin-bottom: 10px; line-height: 1.4; }
+ .trace-rows > li:has(> .trace-line) { padding: 8px 0; line-height: 1.4; }
+ .trace-selection > span { display: block; margin: 4px 0; }
+ .trace-explorer .trace-filter { grid-template-columns: minmax(0,1fr); gap: 10px; }
+ .trace-line { grid-template-columns: minmax(0,1fr); gap: 4px; }
+ .trace-line h3 { margin-bottom: 0; }
  .trace-explorer dl { display: block; }
  .trace-explorer dd { margin: 0 0 8px; }
 }
